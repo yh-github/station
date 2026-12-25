@@ -54,12 +54,12 @@ What follows from this:
 ### Exact rules
 - **Move:** tap a bus whose straight path to the edge is clear, while a stop is free.
 - **Seats = length.** One seat holds one group, drawn as six people.
-- **Carousel:** 4 to 8 tiles, one group each, turning one tile at a time (0.6 s).
+- **Carousel:** 4 to 8 tiles, one group each, turning one tile at a time (0.75 s at the default speed, adjustable in Settings).
 - **Boarding:** a group at the gate boards the earliest bus that has a seat of its colour.
 - **Refilling:** light tiles refill from the left queue, dark tiles from the right, as they pass it.
 - **Timing:** when more matching groups are riding than a bus has seats, the moment you send it
   decides which board, and so which queue moves up. Only some levels depend on this, and then the
-  right moment lasts at least 3 tiles (1.8 s) of every lap.
+  right moment lasts at least 3 tiles (2.25 s at the default speed) of every lap.
 - **Doors open one departure at a time,** once the carousel is calm (nobody left who can board, no
   tile left to refill). A bus sent earlier drives to its stop and waits.
 - **Stuck:** calm, not won, and no bus can leave. The only failure condition.

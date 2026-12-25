@@ -11,6 +11,7 @@ export const LOT = { x: 42, y: 252, cols: 6, rows: 6 };
 export const STOP_Y = 204;
 export const ROAD_Y = 240;
 /** One step of the carousel. */
+/** One turn of the carousel at 100% speed. */
 export const TICK_MS = 600;
 
 export type Point = readonly [number, number];

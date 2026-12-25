@@ -128,6 +128,37 @@ test('progress survives a reload in the middle of a level', async ({ page }) => 
   await expect(page.locator('#list .unaided')).toHaveCount(1);
 });
 
+test('the speed setting changes the carousel at once and is remembered', async ({ page }) => {
+  await page.goto('/');
+  const slider = page.locator('#speed');
+  /** Milliseconds between two turns of the carousel. */
+  const turn = () => page.evaluate(() => new Promise<number>((done) => {
+    const canvas = document.querySelector('canvas')!;
+    const turns: number[] = [];
+    let gate = canvas.dataset.gate;
+    const look = (now: number) => {
+      if (canvas.dataset.gate !== gate) { gate = canvas.dataset.gate; turns.push(now); }
+      if (turns.length === 2) done(turns[1]! - turns[0]!); else requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  }));
+  await page.locator('#settings').tap();
+  await slider.fill('40');
+  await expect(page.locator('#speed-value')).toHaveText('40%');
+  expect(await turn()).toBeGreaterThan(1300); // 1500 expected
+  await slider.fill('120');
+  expect(await turn()).toBeLessThan(700); // 500 expected
+  await page.screenshot({ path: test.info().outputPath('settings.png') });
+  await page.locator('#settings-close').tap();
+  await page.reload();
+  await expect(slider).toHaveValue('120');
+  await page.locator('#settings').tap();
+  await page.locator('#speed-reset').tap();
+  await expect(slider).toHaveValue('80');
+  await page.reload();
+  await expect(slider).toHaveValue('80');
+});
+
 test('every lot fits the screen with thumb-sized buses', async ({ page }) => {
   const size = page.viewportSize()!;
   await save(page, 56);

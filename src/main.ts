@@ -1,5 +1,6 @@
 import { loadProgress, saveProgress } from './game/progress.ts';
 import { Session } from './game/session.ts';
+import { loadSpeed, saveSpeed, SPEED } from './game/settings.ts';
 import type { Move } from './core/solver.ts';
 import type { Level } from './core/types.ts';
 import { CHAPTERS, LEVELS } from './levels/index.ts';
@@ -122,14 +123,32 @@ $('levels').onclick = () => {
   list.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });
 };
 $('close').onclick = () => menu.close();
+
+const [settings, slider, speedValue, speedReset] = [
+  $<HTMLDialogElement>('settings-menu'), $<HTMLInputElement>('speed'), $('speed-value'), $<HTMLButtonElement>('speed-reset')];
+let speed = loadSpeed();
+function setSpeed(percent: number): void {
+  speed = percent;
+  slider.value = String(percent);
+  slider.setAttribute('aria-valuetext', `${percent}%`);
+  speedValue.textContent = `${percent}%`;
+  speedReset.disabled = percent === SPEED.default;
+  saveSpeed(percent);
+}
+Object.assign(slider, { min: SPEED.min, max: SPEED.max, step: SPEED.step });
+setSpeed(speed);
+slider.oninput = () => setSpeed(slider.valueAsNumber);
+speedReset.onclick = () => setSpeed(SPEED.default);
+$('settings').onclick = () => settings.showModal();
+$('settings-close').onclick = () => settings.close();
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // The clock. Play pauses with the page, because frames do.
-const speed = Number(new URLSearchParams(location.search).get('speed')) || 1; // for tests
+const boost = Number(new URLSearchParams(location.search).get('speed')) || 1; // for tests
 let last = performance.now();
 let played = 0;
 function frame(now: number): void {
-  const dt = Math.min(now - last, 100) * speed;
+  const dt = Math.min(now - last, 100) * boost * speed / 100;
   last = now;
   const ticks = Math.floor((played + dt) / TICK_MS) - Math.floor(played / TICK_MS);
   played += dt;

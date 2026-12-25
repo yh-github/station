@@ -5,6 +5,7 @@ import { Solver } from '../src/core/solver.ts';
 import { EMPTY, type State } from '../src/core/types.ts';
 import { parseProgress } from '../src/game/progress.ts';
 import { DRIVE, Session } from '../src/game/session.ts';
+import { parseSpeed, SPEED } from '../src/game/settings.ts';
 import { LEVELS } from '../src/levels/index.ts';
 import { randomLevels } from './helpers.ts';
 
@@ -90,6 +91,11 @@ it('restores saved moves and survives bad saves', () => {
   for (const bad of [null, '', '{', '[]', '{"version":9}', '{"version":1,"moves":[1]}', '{"version":2,"moves":5}']) {
     expect(parseProgress(bad)).toEqual({ version: 2, current: null, moves: [], solved: [], unaided: [], aided: false });
   }
+});
+
+it('falls back to the default speed when none usable is saved', () => {
+  expect(parseSpeed('65')).toBe(65);
+  for (const bad of [null, '', 'fast', '0', '9999']) expect(parseSpeed(bad)).toBe(SPEED.default);
 });
 
 it.each(LEVELS.map((l) => [l.name, l] as const))('hints alone solve %s', (_, l) => {

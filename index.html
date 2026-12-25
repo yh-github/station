@@ -11,10 +11,11 @@
 <meta name="theme-color" content="#23272e">
 </head>
 <body>
-<header><h1 id="title">Station</h1><button id="levels">Levels</button><p id="message" role="status"></p></header>
+<header><h1 id="title">Station</h1><button id="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8M17 7h4M3 17h4M13 17h8"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg></button><button id="levels">Levels</button><p id="message" role="status"></p></header>
 <main id="stage"></main>
 <footer><button id="undo">Undo</button><button id="restart">Restart</button><button id="hint">Hint</button><button id="next" hidden>Next level</button></footer>
 <dialog id="menu" aria-labelledby="menu-title"><h2 id="menu-title">Levels</h2><div id="list"></div><p id="install-help" hidden></p><button id="install" hidden>Install as an app</button><button id="close">Close</button></dialog>
+<dialog id="settings-menu" aria-labelledby="settings-title"><h2 id="settings-title">Settings</h2><label for="speed">Speed <output id="speed-value" for="speed"></output></label><input id="speed" type="range"><div><button id="speed-reset">Default</button><button id="settings-close">Close</button></div></dialog>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
