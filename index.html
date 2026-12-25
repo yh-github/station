@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Station bus riddles</title>
+<meta name="claude:search" content="A phone puzzle game of pure logic. Tap buses to drive them out of a crowded lot so that crowds of coloured passengers, who circle on a carousel fed by two queues, can board as they come round. Sixty levels in five chapters add chained buses, rising bollards and two-colour buses, with unlimited undo and free hints, drawn as a flat asphalt yard and platform. Also known as a parking jam or bus jam puzzle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pure logic bus puzzles. No timers, no boosters.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#23272e">
+</head>
+<body>
+<header><h1 id="title">Station</h1><button id="levels">Levels</button><p id="message" role="status"></p></header>
+<main id="stage"></main>
+<footer><button id="undo">Undo</button><button id="restart">Restart</button><button id="hint">Hint</button><button id="next" hidden>Next level</button></footer>
+<dialog id="menu" aria-labelledby="menu-title"><h2 id="menu-title">Levels</h2><div id="list"></div><p id="install-help" hidden></p><button id="install" hidden>Install as an app</button><button id="close">Close</button></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
